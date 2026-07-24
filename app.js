@@ -2,7 +2,7 @@ const storageKey = 'pulse-setlist-v3';
 const demoSongs = [{ title: 'Warm-up', bpm: 100, beats: 4, notes: '' }, { title: 'City Lights', bpm: 116, beats: 4, notes: 'Count in after guitar cue' }, { title: 'Slow Burn', bpm: 72, beats: 3, notes: '' }];
 const initial = { settings: { sound: true, flash: true, soundType: 'wood', theme: 'blue', font: 'normal' }, setlists: [{ name: 'Tonight', color: '#8eaeff', songs: demoSongs }], master: demoSongs, currentList: 0, current: 0 };
 let state = load(), isPlaying = false, beat = 0, timer = null, audio = null, editing = null;
-const $ = id => document.getElementById(id); const list = () => state.setlists[state.currentList]; const song = () => list().songs[state.current]; const copy = item => JSON.parse(JSON.stringify(item));
+const $ = id => document.getElementById(id); const list = () => state.setlists[state.currentList]; const song = () => list().songs[state.current]; function copy(item) { return JSON.parse(JSON.stringify(item)); }
 function load() { try { const data = JSON.parse(localStorage.getItem(storageKey)) || JSON.parse(localStorage.getItem('pulse-setlist-v2')); if (!data) return copy(initial); data.settings = { ...initial.settings, ...(data.settings || {}) }; data.master ||= data.setlists.flatMap(x => x.songs); data.setlists.forEach(x => x.color ||= '#8eaeff'); return data; } catch { return copy(initial); } }
 function save() { localStorage.setItem(storageKey, JSON.stringify(state)); }
 function settingClass() { document.documentElement.dataset.theme = state.settings.theme; document.documentElement.dataset.font = state.settings.font; }
